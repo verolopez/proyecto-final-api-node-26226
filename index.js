@@ -9,7 +9,7 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("Bienvenido a mi API");
 });
-console.log(process.env.PORT);
+//console.log(process.env.PORT);
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
