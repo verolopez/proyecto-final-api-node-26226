@@ -1,11 +1,11 @@
-import {getAllProducts, getProductById, createProduct, updateProduct, deleteProduct} from "../controllers/product.controller.js";
+import {findAll, findById,createProduct,updateProduct,removeProductById} from "../models/products.model.js"
 
 export const listProducts = async () => {
-  return await getAllProducts();
+   return await findAll();
 };
 
 export const findProduct = async (id) => {
-  return await getProductById(id);
+  return await findById(id);
 }
 
 export const addProduct = async (data) => {
@@ -15,6 +15,9 @@ export const addProduct = async (data) => {
 export const modifyProduct = async (id, data) => {
   return await updateProduct(id, data);
 }
+
 export const removeProduct = async (id) => {
-  return await deleteProduct(id);
+  return await removeProductById(id);
 }
+
+

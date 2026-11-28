@@ -17,7 +17,15 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+
+  const app=initializeApp(firebaseConfig);
+  if (app === undefined || app === null) {
+     throw new Error("Firebase app initialization failed");
+  }
+
+  const db = getFirestore(app);
+  if (db === undefined || db === null) {
+     throw new Error("Firestore initialization failed");
+  }
 
 export { db };
